@@ -1,0 +1,33 @@
+# Deck manifest — the single source of truth for slide ORDER.
+# Each slide's actual content lives in its own file under content/slides/.
+# Reorder/add/remove slides by editing this list; run `python3 build.py` to
+# regenerate index.html.
+deck:
+  title: "Spec-Driven Development with GitHub SpecKit"
+  footer: ""
+  wordmark: ""
+
+slides:
+  - content/slides/01-cover.md
+  - content/slides/02-bio.md
+  - content/slides/03-agenda.md
+  - content/slides/04-section-the-problem.md
+  - content/slides/05-vibe-coding-diagram.md
+  - content/slides/06-section-what-is-speckit.md
+  - content/slides/07-specs-first-code-second.md
+  - content/slides/08-section-workflow-commands.md
+  - content/slides/09-core-commands.md
+  - content/slides/10-optional-commands.md
+  - content/slides/11-shorter-path.md
+  - content/slides/12-full-path.md
+  - content/slides/13-section-greenfield-brownfield.md
+  - content/slides/14-greenfield-vs-brownfield.md
+  - content/slides/15-section-where-this-breaks.md
+  - content/slides/16-four-ways-this-breaks.md
+  - content/slides/17-pros-and-cons.md
+  - content/slides/18-key-takeaways.md
+  - content/slides/19-beyond.md
+  - content/slides/20-demo.md
+  - content/slides/21-qa.md
+  - content/slides/22-references.md
+  - content/slides/24-thank-you.md

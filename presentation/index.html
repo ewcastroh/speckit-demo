@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spec-Driven Development with GitHub SpecKit</title>
+<meta name="description" content="Spec-Driven Development with GitHub SpecKit — an animated recreation of the SDD-SpecKit-JavaAmericas presentation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--
+  GENERATED FILE — do not hand-edit.
+  Content lives in agenda.yaml + content/slides/*.md, layout logic in build.py.
+  Regenerate with: python3 build.py
+-->
+
+<div class="deck-viewport" id="deckViewport">
+  <div class="stage" id="stage">
+
+    <section class="slide slide--cover" data-index="0">
+      <div class="aurora-bg"></div>
+      <div class="cover-inner slide__content">
+        <div class="cover-logo"></div>
+        <h1 class="cover-title">Spec-Driven Development with <span style="color:var(--cyan)">GitHub SpecKit</span></h1>
+        <p class="cover-subtitle">Specification beats prompting: a practical look at Spec-Driven Development.</p>
+        <div class="cover-date">August 2026</div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">01 / 23</div>
+    </section>
+
+    <section class="slide slide--section" data-index="1">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <h1 class="bio-name">Eimer Castro</h1>
+          <ul class="bio-list">
+            <li>12+ years in IT</li>
+            <li>Full Stack background (Java, Spring, Angular, AWS)</li>
+            <li>AI Champion</li>
+          </ul>
+          <div class="bio-links">
+            <div><b>LinkedIn:</b> linkedin.com/in/ewcastroh</div>
+            <div><b>GitHub:</b> github.com/ewcastroh</div>
+          </div>
+        </div>
+        <div class="split-photo photo-panel photo-panel--cyan">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><circle cx="50" cy="34" r="17"/><path d="M12 92c5-26 24-38 38-38s33 12 38 38"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">02 / 23</div>
+    </section>
+
+    <section class="slide slide--agenda" data-index="2">
+      <div class="aurora-bg"></div>
+      <div class="slide__content">
+        <h1 class="agenda-title">Agenda</h1>
+        <div class="agenda-list">
+          <div class="agenda-item" data-step="1"><span class="agenda-index">01</span><span class="agenda-label">The Problem</span></div>
+          <div class="agenda-item" data-step="2"><span class="agenda-index">02</span><span class="agenda-label">What SpecKit Is</span></div>
+          <div class="agenda-item" data-step="3"><span class="agenda-index">03</span><span class="agenda-label">SpecKit Workflow & Commands (Core, Optional, Beyond)</span></div>
+          <div class="agenda-item" data-step="4"><span class="agenda-index">04</span><span class="agenda-label">Greenfield vs. Brownfield</span></div>
+          <div class="agenda-item" data-step="5"><span class="agenda-index">05</span><span class="agenda-label">Where This Breaks & Key Takeaways</span></div>
+          <div class="agenda-item" data-step="6"><span class="agenda-index">06</span><span class="agenda-label">Demo - Q&A</span></div>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">03 / 23</div>
+    </section>
+
+    <section class="slide slide--section" data-index="3">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">01</span>
+          <h1 class="section-title">The Problem</h1>
+          <p class="section-desc">Vibe coding breaks at scale.</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--purple">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><path d="M50 8 L94 88 H6 Z"/><path d="M50 38v24"/><circle cx="50" cy="72" r="2.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">04 / 23</div>
+    </section>
+
+    <section class="slide slide--diagram" data-index="4">
+      <div class="slide-header">
+        <span class="eyebrow">THE PROBLEM</span>
+        <h2 class="hero-title">The End of Vibe Coding</h2>
+        <p class="hero-subtitle" style="font-weight:400;color:var(--text-muted)">Same AI, different discipline</p>
+      </div>
+      <button class="replay-btn" data-replay type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11A8 8 0 1 0 19 15"/><path d="M20 5v6h-6"/></svg>Replay</button>
+      <div class="compare-diagram">
+        <div class="compare-head-row">
+          <div></div>
+          <div class="compare-head compare-head--left">Traditional AI Prompting</div>
+          <div class="compare-head compare-head--right">Spec-Driven Development</div>
+        </div>
+        <div class="compare-row" data-step="1">
+          <div class="compare-label">Input Method</div>
+          <div class="compare-cell compare-cell--left">
+            <svg class="cell-icon icon" viewBox="0 0 64 44"><path d="M6 8h44a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H26l-9 8v-8H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M12 16h32M12 22h24M12 28h28"/></svg>
+            <p>Monolithic, one-shot conversational prompts.</p>
+          </div>
+          <div class="compare-cell compare-cell--right">
+            <svg class="cell-icon flow-icon" viewBox="0 0 64 44" stroke="currentColor" fill="currentColor"><path class="flow-seg s1" d="M6 36 19 28" stroke-width="2" fill="none"/><path class="flow-seg s2" d="M19 28 32 22" stroke-width="2" fill="none"/><path class="flow-seg s3" d="M32 22 45 14" stroke-width="2" fill="none"/><path class="flow-seg s4" d="M45 14 58 8" stroke-width="2" fill="none"/><circle class="flow-dot d1" cx="6" cy="36" r="4" stroke="none"/><circle class="flow-dot d2" cx="19" cy="28" r="4" stroke="none"/><circle class="flow-dot d3" cx="32" cy="22" r="4" stroke="none"/><circle class="flow-dot d4" cx="45" cy="14" r="4" stroke="none"/><circle class="flow-dot d5" cx="58" cy="8" r="4" stroke="none"/></svg>
+            <p>Multi-step refinement and structured intents.</p>
+          </div>
+        </div>
+        <div class="compare-row" data-step="2">
+          <div class="compare-label">Source of Truth</div>
+          <div class="compare-cell compare-cell--left">
+            <svg class="cell-icon icon" viewBox="0 0 64 44"><path d="M6 8h36a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H24l-8 8v-8H6a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><circle cx="24" cy="20" r="7"/><path d="M24 16v4l3 2"/></svg>
+            <p>Ephemeral chat context.</p>
+          </div>
+          <div class="compare-cell compare-cell--right">
+            <svg class="cell-icon icon" viewBox="0 0 64 44"><rect x="4" y="6" width="16" height="20" rx="2"/><path d="M8 12h8M8 17h8M8 22h5"/><path d="M20 16h9M29 16v-6h13M29 16v12h13"/><circle cx="42" cy="10" r="3" fill="currentColor" stroke="none"/><circle cx="42" cy="28" r="3" fill="currentColor" stroke="none"/><circle cx="29" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg>
+            <p>Version-controlled specifications and plans.</p>
+          </div>
+        </div>
+        <div class="compare-row" data-step="3">
+          <div class="compare-label">Validation</div>
+          <div class="compare-cell compare-cell--left">
+            <svg class="cell-icon icon" viewBox="0 0 64 44"><path d="M4 20c6-9 16-13 24-13s18 4 24 13c-6 9-16 13-24 13S10 29 4 20z"/><circle cx="28" cy="20" r="6"/><text x="46" y="17" font-size="15" stroke="none" fill="currentColor" font-family="Consolas,monospace">?</text></svg>
+            <p>Read the code and hope it works.</p>
+          </div>
+          <div class="compare-cell compare-cell--right">
+            <svg class="cell-icon flow-icon" viewBox="0 0 64 44" stroke="currentColor" fill="none"><path class="flow-seg s1" d="M12 22h9" stroke-width="2"/><path class="flow-seg s2" d="M29 22h9" stroke-width="2"/><path class="flow-seg s3" d="M46 22h6" stroke-width="2"/><g class="flow-dot d1" transform="translate(6,22)"><circle r="6"/><path d="M-3 0l2 2 4-4"/></g><g class="flow-dot d2" transform="translate(23,22)"><circle r="6"/><path d="M-3 0l2 2 4-4"/></g><g class="flow-dot d3" transform="translate(40,22)"><circle r="6"/><path d="M-3 0l2 2 4-4"/></g><g class="flow-dot d4" transform="translate(57,22)"><circle r="6" fill="currentColor"/><path d="M-3 0l2 2 4-4" stroke="#0b1220"/></g></svg>
+            <p>Explicit quality gates and pre-flight analysis.</p>
+          </div>
+        </div>
+        <div class="compare-row" data-step="4">
+          <div class="compare-label">Scalability</div>
+          <div class="compare-cell compare-cell--left">
+            <svg class="cell-icon icon" viewBox="0 0 64 44"><rect x="6" y="20" width="13" height="13" transform="rotate(-8 12 26)"/><rect x="21" y="15" width="13" height="13" transform="rotate(5 27 21)"/><rect x="10" y="5" width="11" height="11" transform="rotate(10 15 10)"/><path d="M30 4 24 15 34 21 26 39" stroke-width="2"/></svg>
+            <p>Breaks down on large codebases.</p>
+          </div>
+          <div class="compare-cell compare-cell--right">
+            <svg class="cell-icon icon" viewBox="0 0 64 44"><rect x="3" y="7" width="10" height="10" rx="2"/><rect x="3" y="27" width="10" height="10" rx="2"/><rect x="19" y="17" width="10" height="10" rx="2"/><path d="M13 12h6M13 32h6M24 17v-4M24 27v4M29 22h9"/><circle cx="46" cy="14" r="6"/><circle cx="46" cy="30" r="6"/><path d="M40 22l6-8M40 22l6 8"/></svg>
+            <p>Endlessly extensible and built for organizational alignment.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">05 / 23</div>
+    </section>
+
+    <section class="slide slide--section" data-index="5">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">02</span>
+          <h1 class="section-title">What SpecKit Is</h1>
+          <p class="section-desc">An open-source toolkit for building high-quality software with any AI coding agent.</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--mint">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><rect x="18" y="26" width="64" height="46" rx="6"/><path d="M18 40h64"/><path d="M30 54l8 6-8 6"/><path d="M46 66h14"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">06 / 23</div>
+    </section>
+
+    <section class="slide slide--columns" data-index="6">
+      <div class="aurora-bg"></div>
+      <div class="slide-header">
+        <span class="eyebrow">WHAT SPECKIT IS</span>
+        <h2 class="hero-title">Specs First, Code Second</h2>
+      </div>
+      <div class="columns-wrap cols-3">
+        <div class="col-card" data-step="1">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2.4" fill="currentColor" stroke="none"/></svg></div>
+          <div class="col-title">Intent-Driven</div>
+          <div class="col-desc">Define the what and why before the how.</div>
+        </div>
+        <div class="col-card" data-step="2">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><path d="M24 8 42 18 24 28 6 18Z"/><path d="M6 26l18 10 18-10"/><path d="M6 34l18 10 18-10"/></svg></div>
+          <div class="col-title">Rich Context</div>
+          <div class="col-desc">Guardrails and principles guide all output.</div>
+          <div class="col-desc">Each phase's output becomes the next phase's input.</div>
+        </div>
+        <div class="col-card" data-step="3">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><rect x="14" y="14" width="20" height="20" rx="3"/><path d="M20 14v-5M28 14v-5M20 39v-5M28 39v-5M14 20h-5M14 28h-5M39 20h-5M39 28h-5"/><circle cx="24" cy="24" r="4" fill="currentColor" stroke="none"/></svg></div>
+          <div class="col-title">Agent Interpretation</div>
+          <div class="col-desc">Rely on advanced AI models to translate human intent directly into working implementations.</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">07 / 23</div>
+    </section>
+
+    <section class="slide slide--section" data-index="7">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">03</span>
+          <h1 class="section-title">SpecKit Workflow & Commands</h1>
+          <p class="section-desc">Precision control at every step. Core, Optional, Beyond.</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--blue">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><rect x="12" y="20" width="76" height="56" rx="6"/><path d="M22 40l10 8-10 8"/><path d="M40 56h20"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">08 / 23</div>
+    </section>
+
+    <section class="slide slide--table" data-index="8">
+      <div class="slide-header">
+        <span class="eyebrow">SPECKIT WORKFLOW & COMMANDS</span>
+        <h2 class="hero-title">Core Commands</h2>
+        <p class="hero-subtitle hero-subtitle--warn">Constitution through implement form the linear chain; <code class="cmd">/speckit.taskstoissues</code> and <code class="cmd">/speckit.converge</code> are core but used situationally.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="pptx-table">
+          <thead><tr><th>Command</th><th>Produces</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr data-step="1"><td>/speckit.constitution</td><td>Constitution</td><td>Governing principles and dev guidelines</td></tr>
+            <tr data-step="2"><td>/speckit.specify</td><td>Spec</td><td>Requirements and user stories</td></tr>
+            <tr data-step="3"><td>/speckit.plan</td><td>Technical plan</td><td>Tech stack and architecture</td></tr>
+            <tr data-step="4"><td>/speckit.tasks</td><td>Task list</td><td>Actionable, atomic units</td></tr>
+            <tr data-step="5"><td>/speckit.implement</td><td>Working code</td><td>Executes all tasks per the plan</td></tr>
+            <tr data-step="6"><td>/speckit.taskstoissues</td><td>GitHub issues</td><td>Converts tasks into tracked issues</td></tr>
+            <tr data-step="7"><td>/speckit.converge</td><td>Gap-fill tasks</td><td>Assesses codebase vs. spec, adds remaining work</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">09 / 23</div>
+    </section>
+
+    <section class="slide slide--table" data-index="9">
+      <div class="slide-header">
+        <span class="eyebrow">SPECKIT WORKFLOW & COMMANDS</span>
+        <h2 class="hero-title">Optional Commands</h2>
+        <p class="hero-subtitle">Five Commands, One Chain</p>
+      </div>
+      <div class="table-wrap">
+        <table class="pptx-table">
+          <thead><tr><th>Command</th><th>Produces</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr data-step="1"><td>/speckit.clarify</td><td>Asks targeted questions about anything underspecified</td><td>Resolving underspecified areas before plan. Recommended before <code class="cmd">/speckit.plan</code>.</td></tr>
+            <tr data-step="2"><td>/speckit.checklist</td><td>Quality checklist</td><td>Confirming the spec is complete, clear, and consistent before breaking the work down. Recommended before <code class="cmd">/speckit.plan</code>.</td></tr>
+            <tr data-step="3"><td>/speckit.analyze</td><td>Cross-artifact consistency and coverage check</td><td>Reporting conflicts, gaps, and ambiguities across spec.md, plan.md, and tasks.md. Recommended before <code class="cmd">/speckit.implement</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">10 / 23</div>
+    </section>
+
+    <section class="slide slide--flow" data-index="10">
+      <div class="slide-header">
+        <span class="eyebrow">SPECKIT WORKFLOW & COMMANDS</span>
+        <h2 class="hero-title">Shorter Path</h2>
+        <p class="hero-subtitle" style="font-weight:400">For smaller features.</p>
+      </div>
+      <button class="replay-btn" data-replay type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11A8 8 0 1 0 19 15"/><path d="M20 5v6h-6"/></svg>Replay</button>
+      <div class="flow-diagram" style="position:absolute; left:56px; top:300px; width:1169px; height:281px;">
+        <svg class="flow-connectors" viewBox="0 0 1169 281" preserveAspectRatio="none">
+          <defs>
+            <marker id="arrowBlue1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-blue" d="M0 0L10 5L0 10z"/></marker>
+            <marker id="arrowMint1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-mint" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+          <path class="flow-edge" data-step="2" d="M200.5 88.5H242.1" marker-end="url(#arrowBlue1)"/>
+          <path class="flow-edge" data-step="4" d="M442.6 88.5H484.1" marker-end="url(#arrowBlue1)"/>
+          <path class="flow-edge" data-step="6" d="M684.6 89.5H726.2" marker-end="url(#arrowBlue1)"/>
+          <path class="flow-edge" data-step="8" d="M926.7 88.5H968.2" marker-end="url(#arrowBlue1)"/>
+          <path class="flow-edge situational" data-step="10" d="M1068.5 132V194" marker-end="url(#arrowMint1)"/>
+        </svg>
+        <div class="flow-legend flow-legend--core" data-step="1" style="left:11px; top:2px;"><span class="dot"></span>CORE Chain</div>
+        <div class="flow-legend flow-legend--situational" data-step="11" style="left:11px; top:160px;"><span class="dot"></span>CORE – Used Situationally</div>
+        <div class="flow-node core" data-step="1" style="left:0px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 0</span><span class="cmd">/speckit.constitution</span><span class="desc">Set ground rules</span>
+        </div>
+        <div class="flow-node core" data-step="3" style="left:242.1px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 1</span><span class="cmd">/speckit.specify</span><span class="desc">Describe what to build</span>
+        </div>
+        <div class="flow-node core" data-step="5" style="left:484.1px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 2</span><span class="cmd">/speckit.plan</span><span class="desc">Choose tech stack</span>
+        </div>
+        <div class="flow-node core" data-step="7" style="left:726.2px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 3</span><span class="cmd">/speckit.tasks</span><span class="desc">Break the work down</span>
+        </div>
+        <div class="flow-node core" data-step="9" style="left:968.2px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 4</span><span class="cmd">/speckit.implement</span><span class="desc">Build it</span>
+        </div>
+        <div class="flow-node situational" data-step="11" style="left:968.2px; top:194px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 5</span><span class="cmd">/speckit.converge</span><span class="tag">Situational</span><span class="desc">Verify completeness</span>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">11 / 23</div>
+    </section>
+
+    <section class="slide slide--flow" data-index="11">
+      <div class="slide-header">
+        <span class="eyebrow">SPECKIT WORKFLOW</span>
+        <h2 class="hero-title">Full Path - The Whole Flow</h2>
+        <p class="hero-subtitle" style="font-weight:400">For production features, adding <code class="cmd">/speckit.clarify</code>, <code class="cmd">/speckit.checklist</code>, and <code class="cmd">/speckit.analyze</code> as quality gates.</p>
+      </div>
+      <button class="replay-btn" data-replay type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11A8 8 0 1 0 19 15"/><path d="M20 5v6h-6"/></svg>Replay</button>
+      <div class="flow-diagram" style="position:absolute; left:56px; top:186px; width:1169px; height:431px;">
+        <svg class="flow-connectors" viewBox="0 0 1169 431" preserveAspectRatio="none">
+          <defs>
+            <marker id="arrowBlue2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-blue" d="M0 0L10 5L0 10z"/></marker>
+            <marker id="arrowPurple2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-purple" d="M0 0L10 5L0 10z"/></marker>
+            <marker id="arrowMint2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow-mint" d="M0 0L10 5L0 10z"/></marker>
+          </defs>
+          <path class="flow-edge" data-step="2" d="M200.5 237.4H242.1" marker-end="url(#arrowBlue2)"/>
+          <path class="flow-edge" data-step="5" d="M442.6 237.4H484.1" marker-end="url(#arrowBlue2)"/>
+          <path class="flow-edge" data-step="8" d="M684.6 237.4H726.2" marker-end="url(#arrowBlue2)"/>
+          <path class="flow-edge" data-step="11" d="M926.7 237.4H968.2" marker-end="url(#arrowBlue2)"/>
+          <path class="flow-edge optional" data-step="4" d="M463.35 132V193.9" marker-end="url(#arrowPurple2)"/>
+          <path class="flow-edge optional" data-step="7" d="M705.35 132V193.9" marker-end="url(#arrowPurple2)"/>
+          <path class="flow-edge optional" data-step="10" d="M947.45 132V193.9" marker-end="url(#arrowPurple2)"/>
+          <path class="flow-edge situational" data-step="13" d="M1068.45 280.9V342.9" marker-end="url(#arrowMint2)"/>
+          <path class="flow-edge situational" data-step="14" d="M826.45 280.9V342.9" marker-end="url(#arrowMint2)"/>
+          <path class="flow-edge situational" data-step="15" d="M968.2 386.4H926.7" marker-end="url(#arrowMint2)"/>
+        </svg>
+        <div class="flow-legend flow-legend--optional" data-step="4" style="left:11px; top:0px;"><span class="dot"></span>OPTIONAL – Quality & Validation</div>
+        <div class="flow-legend flow-legend--core" data-step="1" style="left:11px; top:149px;"><span class="dot"></span>CORE Chain</div>
+        <div class="flow-legend flow-legend--situational" data-step="13" style="left:11px; top:312px;"><span class="dot"></span>CORE – Used Situationally</div>
+        <div class="flow-node core" data-step="1" style="left:0px; top:193.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 0</span><span class="cmd">/speckit.constitution</span><span class="desc">Set ground rules</span>
+        </div>
+        <div class="flow-node core" data-step="3" style="left:242.1px; top:193.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 1</span><span class="cmd">/speckit.specify</span><span class="desc">Describe what to build</span>
+        </div>
+        <div class="flow-node core" data-step="6" style="left:484.1px; top:193.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 3</span><span class="cmd">/speckit.plan</span><span class="desc">Choose tech stack</span>
+        </div>
+        <div class="flow-node core" data-step="9" style="left:726.2px; top:193.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 5</span><span class="cmd">/speckit.tasks</span><span class="desc">Break the work down</span>
+        </div>
+        <div class="flow-node core" data-step="12" style="left:968.2px; top:193.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 7</span><span class="cmd">/speckit.implement</span><span class="desc">Build it</span>
+        </div>
+        <div class="flow-node optional" data-step="4" style="left:363.1px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 2</span><span class="cmd">/speckit.clarify</span><span class="tag">Optional</span><span class="desc">Resolve ambiguities</span>
+        </div>
+        <div class="flow-node optional" data-step="7" style="left:605.1px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 4</span><span class="cmd">/speckit.checklist</span><span class="tag">Optional</span><span class="desc">Validate spec</span>
+        </div>
+        <div class="flow-node optional" data-step="10" style="left:847.2px; top:45px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 6</span><span class="cmd">/speckit.analyze</span><span class="tag">Optional</span><span class="desc">Check consistency</span>
+        </div>
+        <div class="flow-node situational" data-step="14" style="left:726.2px; top:342.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 9</span><span class="cmd">/speckit.taskstoissues</span><span class="tag">Situational</span><span class="desc">Push to GitHub issues</span>
+        </div>
+        <div class="flow-node situational" data-step="13" style="left:968.2px; top:342.9px; width:200.5px; height:87px;">
+          <span class="step-label">STEP 8</span><span class="cmd">/speckit.converge</span><span class="tag">Situational</span><span class="desc">Verify completeness</span>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">12 / 23</div>
+    </section>
+
+    <section class="slide slide--section" data-index="12">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">04</span>
+          <h1 class="section-title">Greenfield vs. Brownfield</h1>
+          <p class="section-desc">Two very different starting points.</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--cyan">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><path d="M50 12v34"/><path d="M50 46 26 90"/><path d="M50 46 74 90"/><circle cx="50" cy="12" r="6" fill="currentColor" stroke="none"/><circle cx="26" cy="90" r="6" fill="currentColor" stroke="none"/><circle cx="74" cy="90" r="6" fill="currentColor" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">13 / 23</div>
+    </section>
+
+    <section class="slide slide--compare2" data-index="13">
+      <div class="compare2">
+        <div class="compare2-col">
+          <div class="photo-panel photo-panel--cyan"><svg class="panel-glyph icon" viewBox="0 0 100 100"><path d="M50 90V52"/><path d="M50 52c0-18-16-24-28-22 2 14 12 24 28 22z"/><path d="M50 60c0-14 14-20 24-18-2 12-10 20-24 18z"/></svg></div>
+          <div class="compare2-body">
+            <div class="compare2-kicker">Greenfield</div>
+            <div class="compare2-tag">Starting from scratch</div>
+            <ul>
+              <li data-step="1"><code class="cmd">specify init</code> scaffolds a fresh project.</li>
+              <li data-step="2">Constitution defines the stack from scratch.</li>
+              <li data-step="3">One spec can cover the whole system.</li>
+              <li data-step="4">Chain runs straight through: constitution → plan → tasks.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="compare2-divider"></div>
+        <div class="compare2-col">
+          <div class="photo-panel photo-panel--purple"><svg class="panel-glyph icon" viewBox="0 0 100 100"><rect x="24" y="30" width="52" height="60"/><path d="M24 30 50 12 76 30"/><path d="M40 90V66h20v24"/><path d="M32 42h8v8h-8zM60 42h8v8h-8z"/></svg></div>
+          <div class="compare2-body">
+            <div class="compare2-kicker">Brownfield</div>
+            <div class="compare2-tag">Already running</div>
+            <ul>
+              <li data-step="1">Default templates don't know your architecture.</li>
+              <li data-step="2">Reverse-engineer an as-is doc before the constitution.</li>
+              <li data-step="3">Scope every spec to one feature, not the whole system.</li>
+              <li data-step="4">Higher token cost: existing code plus new feature in context.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">14 / 23</div>
+    </section>
+
+    <section class="slide slide--section" data-index="14">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">05</span>
+          <h1 class="section-title">Where This Breaks</h1>
+          <p class="section-desc">Four ways this breaks in practice</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--purple">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><path d="M50 10 20 24v22c0 22 13 36 30 42 17-6 30-20 30-42V24z"/><path d="M40 30 55 46 45 50 60 66" stroke-width="3"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">15 / 23</div>
+    </section>
+
+    <section class="slide slide--columns" data-index="15">
+      <div class="aurora-bg"></div>
+      <div class="slide-header">
+        <span class="eyebrow">WHERE THIS BREAKS</span>
+        <h2 class="hero-title">Four ways this breaks in practice</h2>
+      </div>
+      <div class="columns-wrap cols-4">
+        <div class="col-card" data-step="1">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><path d="M14 24a8 8 0 0 1 8-8h4"/><path d="M34 24a8 8 0 0 1-8 8h-4"/><path d="M20 18l-4-4 4-4M28 30l4 4-4 4"/><circle cx="16" cy="24" r="5"/><circle cx="32" cy="24" r="5"/></svg></div>
+          <div class="col-title">Manual Edits Break the Chain</div>
+          <div class="col-desc">Hand-editing generated spec files breaks downstream consistency.</div>
+          <div class="col-desc">Regenerate through prompts, not manual patches.</div>
+        </div>
+        <div class="col-card" data-step="2">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 24 32 16" stroke-width="3"/><circle cx="24" cy="24" r="2" fill="currentColor" stroke="none"/></svg></div>
+          <div class="col-title">Spec Drift</div>
+          <div class="col-desc">Specs rot fast if not updated in the same PR as the code.</div>
+          <div class="col-desc">Treat the spec like a test: it fails silently if you let it lapse.</div>
+        </div>
+        <div class="col-card" data-step="3">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><ellipse cx="24" cy="15" rx="12" ry="5"/><path d="M12 15v9c0 2.8 5.4 5 12 5s12-2.2 12-5v-9"/><path d="M12 24v9c0 2.8 5.4 5 12 5s12-2.2 12-5v-9"/></svg></div>
+          <div class="col-title">Token Cost in Brownfield</div>
+          <div class="col-desc">Existing code plus new feature context adds up fast.</div>
+          <div class="col-desc">Budget more tokens for <code class="cmd">/speckit.plan</code> and <code class="cmd">/speckit.implement</code>.</div>
+        </div>
+        <div class="col-card" data-step="4">
+          <div class="col-icon"><svg class="icon" viewBox="0 0 48 48"><path d="M14 14h20v12H22l-5 5v-5h-3z"/><path d="M19 20h10M19 24h6"/></svg></div>
+          <div class="col-title">Outside Critique</div>
+          <div class="col-desc">Scott Logic's trial run described a sea of Markdown, long agent run times, and unexpected friction.</div>
+          <div class="col-desc">Martin Fowler's site called the full workflow overkill for small problems — a sledgehammer to crack a nut.</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">16 / 23</div>
+    </section>
+
+    <section class="slide slide--table" data-index="16">
+      <div class="slide-header">
+        <span class="eyebrow">WHERE THIS BREAKS</span>
+        <h2 class="hero-title">Pros & Cons</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="pptx-table">
+          <thead><tr><th>Aspect</th><th>✅ Pros</th><th>⚠️ Cons</th></tr></thead>
+          <tbody>
+            <tr data-step="1"><td>Requirements clarity</td><td>Explicit spec.md surfaces ambiguity before coding starts</td><td>Upfront effort, even for small changes</td></tr>
+            <tr data-step="2"><td>Traceability</td><td>Full audit trail: constitution → spec → plan → tasks → code</td><td>More artifacts to keep in sync as requirements change</td></tr>
+            <tr data-step="3"><td>AI output consistency</td><td>constitution.md keeps Copilot aligned to your stack & conventions</td><td>Only as good as the spec/constitution you write</td></tr>
+            <tr data-step="4"><td>Brownfield gap detection</td><td>/speckit.converge finds what's missing vs. the spec automatically</td><td>Append-only — still needs a second /implement pass</td></tr>
+            <tr data-step="5"><td>Task scoping</td><td>/speckit.tasks yields independent, selectively-implementable IDs</td><td>Right granularity takes practice to judge</td></tr>
+            <tr data-step="6"><td>Team collaboration</td><td>Markdown specs are PR-reviewable by devs, PMs, and QA alike</td><td>New workflow/artifacts for teams to adopt</td></tr>
+            <tr data-step="7"><td>Best fit</td><td>Shines on recurring features & brownfield evolution</td><td>Overkill for trivial fixes or quick prototypes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">17 / 23</div>
+    </section>
+
+    <section class="slide slide--callouts" data-index="17">
+      <div class="aurora-bg"></div>
+      <div class="callout-slide">
+        <div class="callout-left">
+          <span class="eyebrow" style="color:var(--text-muted)">WHERE THIS BREAKS & KEY TAKEAWAYS</span>
+          <h2 class="hero-title" style="font-size:40px">Key Takeaways</h2>
+          <p class="hero-subtitle" style="font-weight:400;color:var(--text-muted)">Key Principles</p>
+        </div>
+        <div class="callout-right">
+          <div class="callout-pill" data-step="1"><span class="pill-index">01</span>Be explicit</div>
+          <div class="callout-pill" data-step="2"><span class="pill-index">02</span>Don't focus on tech stack</div>
+          <div class="callout-pill" data-step="3"><span class="pill-index">03</span>Iterate and refine</div>
+          <div class="callout-pill" data-step="4"><span class="pill-index">04</span>Validate</div>
+          <div class="callout-pill" data-step="5"><span class="pill-index">05</span>Let the coding agent works</div>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">18 / 23</div>
+    </section>
+
+    <section class="slide slide--table" data-index="18">
+      <div class="slide-header">
+        <span class="eyebrow">BEYOND</span>
+        <h2 class="hero-title">Beyond</h2>
+        <p class="hero-subtitle">Everything else in the toolkit</p>
+      </div>
+      <div class="table-wrap">
+        <table class="pptx-table">
+          <thead><tr><th></th><th>Extensions</th><th>Presets</th><th>Bundles</th></tr></thead>
+          <tbody>
+            <tr data-step="1"><td>Purpose</td><td>Add new commands/capabilities</td><td>Customize how existing commands/templates behave</td><td>Package a role's full toolkit into one install</td></tr>
+            <tr data-step="2"><td>Adds new behavior?</td><td>Yes</td><td>No — overrides/reshapes existing behavior</td><td>No — pure composition/distribution over the other two</td></tr>
+            <tr data-step="3"><td>Manifest</td><td>extension.yml</td><td>preset.yml</td><td>bundle.yml</td></tr>
+            <tr data-step="4"><td>Install command</td><td>specify extension add <name></td><td>specify preset add <name></td><td>specify bundle install <bundle-id></td></tr>
+            <tr data-step="5"><td>Stackable?</td><td>Yes, by priority</td><td>Yes, by priority</td><td>N/A — installs a stack for you</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">19 / 23</div>
+    </section>
+
+    <section class="slide slide--section-half" data-index="19">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">06</span>
+          <h1 class="section-title" style="font-size:60px">Demo</h1>
+          <p class="section-link">github.com/ewcastroh/speckit-demo</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--cyan">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/><path d="M42 34 68 50 42 66Z" fill="currentColor" stroke="none"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">20 / 23</div>
+    </section>
+
+    <section class="slide slide--section-half" data-index="20">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <span class="section-num">06</span>
+          <h1 class="section-title" style="font-size:60px">Q&A</h1>
+          <p class="section-desc">Questions, Complaints, Claims, and Suggestions. 😁</p>
+        </div>
+        <div class="split-photo photo-panel photo-panel--purple">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><path d="M28 30a22 22 0 1 1 30 30l-8 12v-10a22 22 0 0 1-22-32z"/><text x="42" y="58" font-size="30" stroke="none" fill="currentColor" font-family="Consolas,monospace">?</text></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">21 / 23</div>
+    </section>
+
+    <section class="slide slide--references" data-index="21">
+      <div class="aurora-bg"></div>
+      <div class="refs-wrap">
+        <h2 class="hero-title">References</h2>
+        <ul class="refs-list">
+          <li data-step="1">github.com/github/spec-kit</li>
+          <li data-step="2">github.github.io/spec-kit/concepts/sdd.html</li>
+          <li data-step="3">github.github.com/spec-kit/quickstart.html</li>
+          <li data-step="4">github.github.com/spec-kit/reference/integrations.html</li>
+          <li data-step="5">github.github.com/spec-kit/reference/extensions.html</li>
+          <li data-step="6">github.github.com/spec-kit/reference/presets.html</li>
+          <li data-step="7">github.github.com/spec-kit/reference/workflows.html</li>
+          <li data-step="8">github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/</li>
+          <li data-step="9">learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/</li>
+        </ul>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">22 / 23</div>
+    </section>
+
+    <section class="slide slide--thankyou" data-index="22">
+      <div class="aurora-bg"></div>
+      <div class="split-layout slide__content">
+        <div class="split-content">
+          <h1 class="thankyou-title">Thank you!</h1>
+          <div class="thankyou-block">
+            <div class="label">For more information, contact</div>
+            <div class="value strong">Eimer Castro</div>
+            <div class="value">Lead Software Engineer</div>
+            <div class="value">Medellín, Colombia.</div>
+          </div>
+        </div>
+        <div class="split-photo photo-panel photo-panel--mint">
+          <svg class="panel-glyph icon" viewBox="0 0 100 100"><circle cx="50" cy="34" r="17"/><path d="M12 92c5-26 24-38 38-38s33 12 38 38"/></svg>
+        </div>
+      </div>
+      <div class="slide-footer"><span class="wordmark"></span><span></span></div>
+      <div class="slide-number">23 / 23</div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= Navigation chrome ================= -->
+<div class="kbd-hint" id="kbdHint">Use <kbd>←</kbd> <kbd>→</kbd> or scroll to navigate · <kbd>R</kbd> to replay a diagram</div>
+
+<div class="controls-bar" id="controlsBar">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="slide-counter"><span id="curNum">1</span> / <span id="totalNum">23</span></span>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

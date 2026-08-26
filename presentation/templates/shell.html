@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{DECK_TITLE}}</title>
+<meta name="description" content="{{DECK_TITLE}} — an animated recreation of the SDD-SpecKit-JavaAmericas presentation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--
+  GENERATED FILE — do not hand-edit.
+  Content lives in agenda.yaml + content/slides/*.md, layout logic in build.py.
+  Regenerate with: python3 build.py
+-->
+
+<div class="deck-viewport" id="deckViewport">
+  <div class="stage" id="stage">
+
+{{SLIDES}}
+  </div>
+</div>
+
+<!-- ================= Navigation chrome ================= -->
+<div class="kbd-hint" id="kbdHint">Use <kbd>←</kbd> <kbd>→</kbd> or scroll to navigate · <kbd>R</kbd> to replay a diagram</div>
+
+<div class="controls-bar" id="controlsBar">
+  <button class="nav-btn" id="prevBtn" aria-label="Previous slide">‹</button>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="slide-counter"><span id="curNum">1</span> / <span id="totalNum">{{TOTAL}}</span></span>
+  <button class="nav-btn" id="nextBtn" aria-label="Next slide">›</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
