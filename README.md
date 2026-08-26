@@ -101,16 +101,12 @@ both VS Code and CLI support in one step.
 
 **VS Code Chat** — type:
 ```
-/speckit.constitution Java 25, Spring Boot 4.1, Maven, Spring Data JPA with H2
-in-memory database, RESTful conventions, no authentication for this demo,
-all endpoints return JSON.
+/speckit.constitution Java 25, Spring Boot 4.1, Maven, Spring Data JPA with H2 in-memory database, RESTful conventions, no authentication for this demo, all endpoints return JSON.
 ```
 
 **Copilot CLI** — type `/agent speckit.constitution`, then on the next line:
 ```
-Java 25, Spring Boot 4.1, Maven, Spring Data JPA with H2 in-memory database,
-RESTful conventions, no authentication for this demo, all endpoints return
-JSON.
+Java 25, Spring Boot 4.1, Maven, Spring Data JPA with H2 in-memory database, RESTful conventions, no authentication for this demo, all endpoints return JSON.
 ```
 
 ---
@@ -119,18 +115,12 @@ JSON.
 
 **VS Code Chat** — type:
 ```
-/speckit.specify Add expense categories. Each expense can be tagged with a
-category (Food, Transport, Housing, Entertainment, Other). Add a summary
-endpoint returning the total spent per category, and the percentage each
-category represents of total spending.
+/speckit.specify Add expense categories. Each expense can be tagged with a category (Food, Transport, Housing, Entertainment, Other). Add a summary endpoint returning the total spent per category, and the percentage each category represents of total spending.
 ```
 
 **Copilot CLI** — type `/agent speckit.specify`, then on the next line:
 ```
-Add expense categories. Each expense can be tagged with a category (Food,
-Transport, Housing, Entertainment, Other). Add a summary endpoint returning
-the total spent per category, and the percentage each category represents
-of total spending.
+Add expense categories. Each expense can be tagged with a category (Food, Transport, Housing, Entertainment, Other). Add a summary endpoint returning the total spent per category, and the percentage each category represents of total spending.
 ```
 
 Verify the generated `spec.md` captured all three things: the category field, the totals, and the percentages.
@@ -141,18 +131,12 @@ Verify the generated `spec.md` captured all three things: the category field, th
 
 **VS Code Chat** — type:
 ```
-/speckit.plan Add a category enum field to the existing Expense entity.
-Extend ExpenseRepository with a query to aggregate totals by category.
-Add GET /expenses/summary returning totals and percentages, consistent
-with existing controller conventions.
+/speckit.plan Add a category enum field to the existing Expense entity. Extend ExpenseRepository with a query to aggregate totals by category. Add GET /expenses/summary returning totals and percentages, consistent with existing controller conventions.
 ```
 
 **Copilot CLI** — type `/agent speckit.plan`, then on the next line:
 ```
-Add a category enum field to the existing Expense entity. Extend
-ExpenseRepository with a query to aggregate totals by category. Add GET
-/expenses/summary returning totals and percentages, consistent with
-existing controller conventions.
+Add a category enum field to the existing Expense entity. Extend ExpenseRepository with a query to aggregate totals by category. Add GET /expenses/summary returning totals and percentages, consistent with existing controller conventions.
 ```
 
 ---
